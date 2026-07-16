@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-between mb-3">
+
+    <h2>Data Barang</h2>
+
+    <a href="/items/create" class="btn btn-primary">
+        + Tambah Barang
+    </a>
+
+</div>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+            <th>No</th>
+            <th>Kode</th>
+            <th>Nama Barang</th>
+            <th>Kategori</th>
+            <th>Stok</th>
+            <th>Kondisi</th>
+            <th>Lokasi</th>
+            <th>Tanggal Masuk</th>
+            <th>Admin</th>
+            <th>Aksi</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        {{#each items}}
+
+        <tr>
+
+            <td>{{id}}</td>
+            <td>{{item_code}}</td>
+            <td>{{item_name}}</td>
+            <td>{{category_name}}</td>
+            <td>{{stock}}</td>
+            <td>{{item_condition}}</td>
+            <td>{{location}}</td>
+            <td>{{entry_date}}</td>
+            <td>{{nama}}</td>
+
+            <td>
+
+                <a href="/items/edit/{{id}}" class="btn btn-warning btn-sm">
+                    Edit
+                </a>
+
+                <a href="/items/delete/{{id}}"
+                    class="btn btn-danger btn-sm"
+                    onclick="return confirm('Yakin ingin menghapus data?')">
+
+                    Hapus
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {{/each}}
+
+    </tbody>
+
+</table>

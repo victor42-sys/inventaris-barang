@@ -1,0 +1,39 @@
+<h2>Daftar Transaksi</h2>
+
+<a href="/items" class="btn btn-secondary">← Kembali ke Barang</a>
+
+<br><br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama Barang</th>
+            <th>User</th>
+            <th>Jenis Transaksi</th>
+            <th>Jumlah</th>
+            <th>Tanggal</th>
+            <th>Keterangan</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{#each transactions}}
+        <tr>
+            <td>{{id}}</td>
+            <td>{{item_name}}</td>
+            <td>{{nama}}</td>
+            <td>{{transaction_type}}</td>
+            <td>{{quantity}}</td>
+            <td>{{transaction_date}}</td>
+            <td>{{description}}</td>
+        </tr>
+        {{else}}
+        <tr>
+            <td colspan="7" align="center">
+                Belum ada data transaksi.
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

@@ -1,0 +1,111 @@
+<h2>Tambah Barang</h2>
+
+<form action="/items/create" method="POST">
+
+    <div class="mb-3">
+
+        <label>Kode Barang</label>
+
+        <input
+            type="text"
+            name="item_code"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Nama Barang</label>
+
+        <input
+            type="text"
+            name="item_name"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Kategori</label>
+
+        <select
+            name="category_id"
+            class="form-select"
+            required>
+
+            <option value="">-- Pilih Kategori --</option>
+
+            {{#each categories}}
+
+            <option value="{{id}}">
+                {{category_name}}
+            </option>
+
+            {{/each}}
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Stok</label>
+
+        <input
+            type="number"
+            name="stock"
+            class="form-control"
+            required>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Kondisi</label>
+
+        <select
+            name="item_condition"
+            class="form-select">
+
+            <option value="Baik">Baik</option>
+            <option value="Rusak Ringan">Rusak Ringan</option>
+            <option value="Rusak Berat">Rusak Berat</option>
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Lokasi</label>
+
+        <input
+            type="text"
+            name="location"
+            class="form-control">
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Tanggal Masuk</label>
+
+        <input
+            type="date"
+            name="entry_date"
+            class="form-control"
+            required>
+
+    </div>
+
+    <button class="btn btn-primary">
+        Simpan
+    </button>
+
+    <a href="/items" class="btn btn-secondary">
+        Kembali
+    </a>
+
+</form>
