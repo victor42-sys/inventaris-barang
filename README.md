@@ -65,6 +65,10 @@ Field:
 - nama
 - email
 - password
+- reset_token
+- reset_token_expired
+- dibuat_pada
+- diperbarui_pada
 
 ---
 
@@ -77,6 +81,7 @@ Field:
 - id
 - category_name
 - description
+- user_id
 
 ---
 
@@ -120,6 +125,20 @@ Field:
 - Satu kategori memiliki banyak barang.
 - Satu barang dapat memiliki banyak transaksi.
 - Satu user dapat melakukan banyak transaksi.
+
+---
+
+## Fitur Sistem
+
+- Login Admin
+- Logout
+- Dashboard
+- CRUD Data Kategori
+- CRUD Data Barang
+- Riwayat Transaksi Barang
+- Session Login
+- Password terenkripsi menggunakan Bcrypt
+- Forgot Password (dalam pengembangan)
 
 ---
 
@@ -172,13 +191,13 @@ npm install
 Membuat database
 
 ```bash
-npm run init
+npm run db:init
 ```
 
 Mengisi data awal
 
 ```bash
-npm run seed
+npm run db:seed
 ```
 
 Menjalankan aplikasi
@@ -205,6 +224,7 @@ middlewares/
 models/
 routes/
 views/
+.env
 index.js
 package.json
 README.md
