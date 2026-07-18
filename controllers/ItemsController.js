@@ -1,7 +1,7 @@
-const Item = require("../models/Item");
-const Category = require("../models/Category");
+const Item = require("../models/items");
+const Category = require("../models/category");
 
-class ItemController {
+class ItemsController {
 
     static index(req, res) {
 
@@ -96,4 +96,4 @@ class ItemController {
 
 }
 
-module.exports = ItemController;
+module.exports = ItemsController;

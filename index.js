@@ -15,7 +15,7 @@ const authMiddleware = require("./middlewares/authMiddleware");
 const authRoutes = require("./routes/authRoutes");
 const dashboardRoutes = require("./routes/dashboardRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
-const itemRoutes = require("./routes/itemRoutes");
+const itemRoutes = require("./routes/itemsRoutes");
 const transactionRoutes = require("./routes/transactionRoutes");
 
 const app = express();

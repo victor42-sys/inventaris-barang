@@ -1,4 +1,4 @@
-const db = require("./config");
+const db = require("../database/config");
 const bcrypt = require("bcrypt");
 
 db.pragma("foreign_keys = ON");
@@ -8,12 +8,17 @@ async function hashPassword(password) {
 }
 
 async function seedDatabase() {
-    try {
-        console.log("Memulai seeding database...");
 
-        // ===============================
+    try {
+
+        console.log("=================================");
+        console.log(" MEMULAI SEED DATABASE");
+        console.log("=================================");
+
+        // =====================================
         // HAPUS DATA LAMA
-        // ===============================
+        // =====================================
+
         console.log("Menghapus data lama...");
 
         db.prepare("DELETE FROM transactions").run();
@@ -21,9 +26,13 @@ async function seedDatabase() {
         db.prepare("DELETE FROM categories").run();
         db.prepare("DELETE FROM users").run();
 
-        // ===============================
+        // Reset AUTOINCREMENT
+        db.prepare("DELETE FROM sqlite_sequence").run();
+
+        // =====================================
         // USERS
-        // ===============================
+        // =====================================
+
         console.log("Seeding users...");
 
         const password = await hashPassword("123456");
@@ -34,21 +43,38 @@ async function seedDatabase() {
                 email: "admin@gmail.com"
             },
             {
-                nama: "mahen",
+                nama: "Mahen",
                 email: "mahen@gmail.com"
             },
             {
-                nama: "jisung",
+                nama: "Jisung",
                 email: "jisung@gmail.com"
+            },
+            {
+                nama: "Victor",
+                email: "victor@gmail.com"
+            },
+            {
+                nama: "Mutiah",
+                email: "mutiah@gmail.com"
             }
         ];
 
         const userIds = [];
 
         for (const user of users) {
+
             const result = db.prepare(`
-                INSERT INTO users (nama,email,password)
-                VALUES (?,?,?)
+                INSERT INTO users
+                (
+                    nama,
+                    email,
+                    password
+                )
+                VALUES
+                (
+                    ?,?,?
+                )
             `).run(
                 user.nama,
                 user.email,
@@ -58,9 +84,10 @@ async function seedDatabase() {
             userIds.push(result.lastInsertRowid);
         }
 
-        // ===============================
+        // =====================================
         // CATEGORIES
-        // ===============================
+        // =====================================
+
         console.log("Seeding categories...");
 
         const categories = [
@@ -70,7 +97,7 @@ async function seedDatabase() {
             },
             {
                 category_name: "Printer",
-                description: "Perangkat printer"
+                description: "Semua jenis printer"
             },
             {
                 category_name: "Meja",
@@ -83,6 +110,18 @@ async function seedDatabase() {
             {
                 category_name: "Proyektor",
                 description: "Perangkat proyektor"
+            },
+            {
+                category_name: "Monitor",
+                description: "Monitor komputer"
+            },
+            {
+                category_name: "Keyboard",
+                description: "Keyboard komputer"
+            },
+            {
+                category_name: "Mouse",
+                description: "Mouse komputer"
             }
         ];
 
@@ -90,28 +129,38 @@ async function seedDatabase() {
 
         for (let i = 0; i < categories.length; i++) {
 
+            const category = categories[i];
+
             const result = db.prepare(`
                 INSERT INTO categories
-                (category_name,description,user_id)
-                VALUES (?,?,?)
+                (
+                    category_name,
+                    description,
+                    user_id
+                )
+                VALUES
+                (
+                    ?,?,?
+                )
             `).run(
-                categories[i].category_name,
-                categories[i].description,
+                category.category_name,
+                category.description,
                 userIds[i % userIds.length]
             );
 
             categoryIds.push(result.lastInsertRowid);
         }
 
-        // ===============================
+        // =====================================
         // ITEMS
-        // ===============================
+        // =====================================
+
         console.log("Seeding items...");
 
         const items = [
             {
                 item_code: "BRG001",
-                item_name: "Laptop Asus",
+                item_name: "Laptop Asus VivoBook",
                 stock: 10,
                 item_condition: "Baik",
                 location: "Gudang A",
@@ -119,8 +168,8 @@ async function seedDatabase() {
             },
             {
                 item_code: "BRG002",
-                item_name: "Laptop Lenovo",
-                stock: 7,
+                item_name: "Laptop Lenovo IdeaPad",
+                stock: 8,
                 item_condition: "Baik",
                 location: "Gudang A",
                 entry_date: "2025-01-12"
@@ -135,7 +184,7 @@ async function seedDatabase() {
             },
             {
                 item_code: "BRG004",
-                item_name: "Printer Canon",
+                item_name: "Printer Canon G2010",
                 stock: 4,
                 item_condition: "Rusak Ringan",
                 location: "Gudang B",
@@ -167,11 +216,43 @@ async function seedDatabase() {
             },
             {
                 item_code: "BRG008",
-                item_name: "Monitor LG",
-                stock: 8,
+                item_name: "Monitor LG 24 inch",
+                stock: 6,
                 item_condition: "Baik",
                 location: "Lab Komputer",
                 entry_date: "2025-02-10"
+            },
+            {
+                item_code: "BRG009",
+                item_name: "Keyboard Logitech K120",
+                stock: 15,
+                item_condition: "Baik",
+                location: "Gudang C",
+                entry_date: "2025-02-15"
+            },
+            {
+                item_code: "BRG010",
+                item_name: "Mouse Logitech M90",
+                stock: 20,
+                item_condition: "Baik",
+                location: "Gudang C",
+                entry_date: "2025-02-16"
+            },
+            {
+                item_code: "BRG011",
+                item_name: "Laptop Acer Aspire",
+                stock: 6,
+                item_condition: "Baik",
+                location: "Gudang A",
+                entry_date: "2025-02-18"
+            },
+            {
+                item_code: "BRG012",
+                item_name: "Monitor Samsung 24 Inch",
+                stock: 10,
+                item_condition: "Baik",
+                location: "Lab Komputer",
+                entry_date: "2025-02-20"
             }
         ];
 
@@ -193,7 +274,10 @@ async function seedDatabase() {
                     category_id,
                     user_id
                 )
-                VALUES (?,?,?,?,?,?,?,?)
+                VALUES
+                (
+                    ?,?,?,?,?,?,?,?
+                )
             `).run(
                 item.item_code,
                 item.item_name,
@@ -208,47 +292,72 @@ async function seedDatabase() {
             itemIds.push(result.lastInsertRowid);
         }
 
-        // ===============================
+        // =====================================
         // TRANSACTIONS
-        // ===============================
+        // =====================================
+
         console.log("Seeding transactions...");
 
         const transactions = [
             {
-                transaction_type: "Masuk",
+                transaction_type: "masuk",
                 quantity: 10,
                 transaction_date: "2025-01-10",
-                description: "Pembelian laptop"
+                description: "Pembelian Laptop Asus"
             },
             {
-                transaction_type: "Keluar",
+                transaction_type: "keluar",
                 quantity: 2,
                 transaction_date: "2025-01-18",
                 description: "Digunakan ruang dosen"
             },
             {
-                transaction_type: "Masuk",
+                transaction_type: "masuk",
                 quantity: 5,
                 transaction_date: "2025-01-20",
-                description: "Pengadaan printer"
+                description: "Pengadaan Printer Epson"
             },
             {
-                transaction_type: "Keluar",
+                transaction_type: "keluar",
                 quantity: 1,
                 transaction_date: "2025-02-02",
                 description: "Dipinjam laboratorium"
             },
             {
-                transaction_type: "Masuk",
+                transaction_type: "masuk",
                 quantity: 20,
                 transaction_date: "2025-02-05",
-                description: "Pengadaan meja"
+                description: "Pengadaan meja kantor"
             },
             {
-                transaction_type: "Keluar",
+                transaction_type: "keluar",
                 quantity: 5,
                 transaction_date: "2025-02-12",
                 description: "Penempatan ruang kelas"
+            },
+            {
+                transaction_type: "masuk",
+                quantity: 8,
+                transaction_date: "2025-02-15",
+                description: "Pengadaan monitor"
+            },
+            {
+                transaction_type: "keluar",
+                quantity: 3,
+                transaction_date: "2025-02-18",
+                description: "Digunakan laboratorium"
+            },
+            {
+                transaction_type: "masuk",
+                quantity: 15,
+                transaction_date: "2025-02-20",
+                description: "Pengadaan keyboard"
+            },
+            {
+                transaction_type: "keluar",
+                quantity: 4,
+                transaction_date: "2025-02-25",
+                description: "Dipinjam ruang rapat"
             }
         ];
 
@@ -266,7 +375,10 @@ async function seedDatabase() {
                     transaction_date,
                     description
                 )
-                VALUES (?,?,?,?,?,?)
+                VALUES
+                (
+                    ?,?,?,?,?,?
+                )
             `).run(
                 itemIds[i % itemIds.length],
                 userIds[i % userIds.length],
@@ -276,17 +388,36 @@ async function seedDatabase() {
                 trx.description
             );
         }
+        console.log("\n=================================");
+        console.log("SEEDING BERHASIL!");
+        console.log("=================================");
 
-        console.log("\n Seeding berhasil!");
         console.log(`Users        : ${userIds.length}`);
         console.log(`Categories   : ${categoryIds.length}`);
         console.log(`Items        : ${itemIds.length}`);
         console.log(`Transactions : ${transactions.length}`);
-        console.log("\n Database siap digunakan!");
+
+        console.log("\nDatabase siap digunakan!");
 
     } catch (error) {
-        console.error(" Error:", error);
+
+        console.error("\n=================================");
+        console.error("SEEDING GAGAL!");
+        console.error("=================================");
+        console.error(error);
+
+        process.exit(1);
     }
+
 }
 
-seedDatabase().then(() => process.exit(0));
+seedDatabase()
+    .then(() => {
+        console.log("\nProses seeding selesai.");
+        process.exit(0);
+    })
+    .catch((error) => {
+        console.error(error);
+        process.exit(1);
+    });
+        

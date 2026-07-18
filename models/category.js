@@ -1,4 +1,5 @@
 const db = require("../database/config");
+const bcrypt = require("bcrypt");
 
 class Category {
 

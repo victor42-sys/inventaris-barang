@@ -1,0 +1,35 @@
+<h2>Edit Kategori</h2>
+
+<form action="/categories/edit/{{category.id}}" method="POST">
+
+    <div class="mb-3">
+        <label>Nama Kategori</label>
+
+        <input
+            type="text"
+            name="category_name"
+            class="form-control"
+            value="{{category.category_name}}"
+            required
+        >
+    </div>
+
+    <div class="mb-3">
+        <label>Deskripsi</label>
+
+        <textarea
+            name="description"
+            class="form-control"
+            rows="3"
+        >{{category.description}}</textarea>
+    </div>
+
+    <button class="btn btn-success">
+        Update
+    </button>
+
+    <a href="/categories" class="btn btn-secondary">
+        Kembali
+    </a>
+
+</form>

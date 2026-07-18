@@ -11,6 +11,10 @@ CREATE TABLE IF NOT EXISTS users (
     nama TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
     password TEXT NOT NULL,
+
+    reset_token TEXT,
+    reset_token_expired DATETIME,
+
     dibuat_pada DATETIME DEFAULT CURRENT_TIMESTAMP,
     diperbarui_pada DATETIME DEFAULT CURRENT_TIMESTAMP
 );
@@ -23,7 +27,12 @@ db.exec(`
 CREATE TABLE IF NOT EXISTS categories (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     category_name TEXT NOT NULL,
-    description TEXT
+    description TEXT,
+    user_id INTEGER NOT NULL,
+
+    FOREIGN KEY (user_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
 );
 `);
 
@@ -42,8 +51,13 @@ CREATE TABLE IF NOT EXISTS items (
     category_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
 
-    FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (category_id)
+    REFERENCES categories(id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
 );
 `);
 
@@ -55,13 +69,19 @@ CREATE TABLE IF NOT EXISTS transactions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     item_id INTEGER NOT NULL,
     user_id INTEGER NOT NULL,
-    transaction_type TEXT NOT NULL CHECK(transaction_type IN ('masuk', 'keluar')),
+    transaction_type TEXT NOT NULL
+        CHECK(transaction_type IN ('masuk','keluar')),
     quantity INTEGER NOT NULL,
     transaction_date DATE NOT NULL,
     description TEXT,
 
-    FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE,
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+    FOREIGN KEY (item_id)
+    REFERENCES items(id)
+    ON DELETE CASCADE,
+
+    FOREIGN KEY (user_id)
+    REFERENCES users(id)
+    ON DELETE CASCADE
 );
 `);
 
@@ -69,6 +89,9 @@ CREATE TABLE IF NOT EXISTS transactions (
 // INDEX
 // =========================
 db.exec(`
+CREATE INDEX IF NOT EXISTS idx_categories_user
+ON categories(user_id);
+
 CREATE INDEX IF NOT EXISTS idx_items_category
 ON items(category_id);
 

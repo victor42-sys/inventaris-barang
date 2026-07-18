@@ -1,11 +1,14 @@
-const Transaction = require("../models/Transaction");
-const Item = require("../models/Item");
+const Transaction = require("./../models/Transaction");
+const Item = require("./../models/items");
 
 class TransactionController {
 
     static index(req, res) {
 
         const transactions = Transaction.getAll();
+
+        console.log("Transactions:");
+        console.log(transactions);
 
         res.render("pages/transaction/list", {
             transactions
@@ -46,16 +49,19 @@ class TransactionController {
     }
 
     static editPage(req, res) {
+    const transaction = Transaction.getById(req.params.id);
 
-        const transaction = Transaction.getById(req.params.id);
-        const items = Item.getAll();
-
-        res.render("pages/transaction/edit", {
-            transaction,
-            items
-        });
-
+    if (!transaction) {
+        return res.status(404).send("Transaction not found");
     }
+
+    const items = Item.getAll();
+
+    res.render("pages/transaction/edit", {
+        transaction,
+        items
+    });
+}
 
     static update(req, res) {
 

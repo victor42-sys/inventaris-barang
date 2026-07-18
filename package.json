@@ -17,10 +17,15 @@
   "main": "index.js",
   "scripts": {
     "dev": "node index.js",
+    "db:init": "node database/init.js",
+    "db:seed": "node database/seeder.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs"
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
 }

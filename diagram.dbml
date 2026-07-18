@@ -1,39 +1,47 @@
 Project sistem_inventaris_barang {
-  database_type: "PostgreSQL"
+  database_type: "SQLite"
 }
 
 Table users {
   id integer [pk, increment]
-  nama varchar
-  email varchar [unique]
-  password varchar
+  nama text
+  email text [unique]
+  password text
 }
 
 Table categories {
   id integer [pk, increment]
-  category_name varchar
+  category_name text
   description text
-  user_id integer [ref: > users.id] 
+  user_id integer
+
+  Ref: user_id > users.id
 }
 
 Table items {
   id integer [pk, increment]
-  item_code varchar [unique]
-  item_name varchar
+  item_code text [unique]
+  item_name text
   stock integer
-  item_condition varchar
-  location varchar
+  item_condition text
+  location text
   entry_date date
-  category_id integer [ref: > categories.id]
-  user_id integer [ref: > users.id]
+  category_id integer
+  user_id integer
+
+  Ref: category_id > categories.id
+  Ref: user_id > users.id
 }
 
 Table transactions {
   id integer [pk, increment]
-  item_id integer [ref: > items.id]
-  user_id integer [ref: > users.id] 
-  transaction_type varchar 
+  item_id integer
+  user_id integer
+  transaction_type text
   quantity integer
   transaction_date date
   description text
+
+  Ref: item_id > items.id
+  Ref: user_id > users.id
 }
